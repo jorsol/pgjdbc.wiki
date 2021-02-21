@@ -73,14 +73,12 @@ The current schedule for upcoming releases is:
 
 Once a new feature release is made available, it supersedes any previous one.
 
-There is no formal list of feature requirements required for development, and as such, it's possible that some minor release doesn't contain any significant features, and the most common scenario will be that they contain only bugfixes.
+There is no formal list of feature requirements required for development, and as such, it's possible that some minor release doesn't contain any significant features, and the most common scenario will be that they contain only bug fixes.
+
+If the PgJDBC team determines that a critical bug or security fix is too important to wait until the regularly scheduled minor release, it may make a release available outside of the minor release roadmap with a patch release.
 
 ### Next major release
 
 The next major release is planned to be the 43.0, the tentative schedule will be on May 13th, 2021, meaning that the date for the minor release will be used for the major release instead.
 
-There are no
-
-If the PgJDBC team determines that a critical bug or security fix is too important to wait until the regularly scheduled minor release, it may make a release available outside of the minor release roadmap with a patch release.
-
-
+**TODO**
