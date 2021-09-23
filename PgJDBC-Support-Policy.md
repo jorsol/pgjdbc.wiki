@@ -2,14 +2,14 @@
 
 The PostgreSQL Global Development Group releases a new PostgreSQL server major version about once a year, in this regard, the PostgreSQL JDBC Driver (PgJDBC for short) Team aims to always provide support for every new major version by making continuous testing, this support is focused on the compatibility of existing features, it doesn't imply that every new feature from the server is (or will be) supported by the driver.
 
-> The PgJDBC is a noncommercial, all volunteer, open source project, maintained by community members and released under a permissive license (BSD-2-Clause), and as such, a common misconception is that open source is equivalent to free labour. We (maintainers) are not required to implement your feature requests. We do our best effort to maintain the driver, and we are not paid for it. In this sense, there are higher chances that a feature reaches the driver by providing the feature yourself (previous discussion first) thoroughly vetted by our community of contributors and committers.
+> The PgJDBC is a noncommercial, all-volunteer, open-source project, maintained by community members and released under a permissive license (BSD-2-Clause), and as such, a common misconception is that open source is equivalent to free labor. We (maintainers) are not required to implement your feature requests. We do our best effort to maintain the driver, and we are not paid for it. In this sense, there are higher chances that a feature reaches the driver by providing the feature yourself (previous discussion first) thoroughly vetted by our community of contributors and committers.
 
-The PgJDBC JDBC driver does not have any LTS-like (Long Term Support) branch, each new version replaces the previous one, we don't have the resources to maintain multiple branches at once, but we *might* backport critical bugs or security fixes to the previous major release, so unless you have an unusual requirement (running old/legacy applications or JVMs) we recommend to always update to the latest release.
+The PostgreSQL JDBC driver does not have any LTS-like (Long Term Support) branch, each new version replaces the previous one, we don't have the resources to maintain multiple branches at once, but we *might* backport critical bugs or security fixes to the previous major release, so unless you have an unusual requirement (running old/legacy applications or JVMs) we recommend to always update to the latest release.
 
 ## Supported PostgreSQL versions
 The current version of the driver should be compatible with the following database versions:
 
-| Version        | PgJDBC 42.x        | PgJDBC 43.x        |
+| Version        | PgJDBC 42.2.x        | PgJDBC 42.3.x        |
 |----------------|--------------------|--------------------|
 | PostgreSQL 8.2 | :white_check_mark: | :x:                |
 | PostgreSQL 8.3 | :white_check_mark: | :x:                |
@@ -30,16 +30,16 @@ The current version of the driver should be compatible with the following databa
 :x: Not supported.
 :white_check_mark: Might work, but we do not provide support.
 
-Previous versions of PgJDBC (<= 42.x) don't follow a strict support policy, but since the next major release (43.0.0) we are going to apply the following support policy:
+Previous versions of PgJDBC (<= 42.2.x) don't follow a strict support policy, but since the next major release (42.3.0) we are going to apply the following support policy:
 
 We support each major PostgreSQL database server that is currently [supported](https://www.postgresql.org/support/versioning/ ), plus 5 years. This means that a major PostgreSQL version will be supported for 10 years after its initial release, after that we are allowed to completely drop support for that version, or in a best-case scenario it might work, but we do not provide support for it.
 
 As an example: PostgreSQL 9.1 end-of-life (EOL) was on October 27, 2016, plus 5 years, so after October 2021 the PgJDBC can remove any Continuous Integration testing on that version without further notice and is considered no longer supported, this can happen even in a minor release of PgJDBC, but the code might be kept until the next major release of PgJDBC, (so it might work, but we do not provide support).
 
 ## Supported Java versions
-In regards to Java versions, the 42.x branch is the last version that supports Java 6, and Java 7, the version 43.x will supersede the 42.x version, dropping support for Java 6 and 7.
+In regards to Java versions, the 42.2.x branch is the last version that supports Java 6, and Java 7, the version 42.3.x will supersede the 42.2.x version, dropping support for Java 6 and 7.
 
-| Version       | 42.x               | 43.x               |
+| Version       | 42.2.x               | 42.3.x               |
 |---------------|--------------------|--------------------|
 | Java 6        | :heavy_check_mark: | :x:                |
 | Java 7        | :heavy_check_mark: | :x:                |
@@ -51,6 +51,8 @@ In regards to Java versions, the 42.x branch is the last version that supports J
 | Java 13       | :white_check_mark: | :white_check_mark: |
 | Java 14       | :white_check_mark: | :white_check_mark: |
 | Java 15       | :white_check_mark: | :white_check_mark: |
+| Java 16       | :white_check_mark: | :white_check_mark: |
+| Java 17 (LTS) | :white_check_mark: | :heavy_check_mark: |
 
 :heavy_check_mark: Supported.
 :x: Not supported.
@@ -76,9 +78,3 @@ Once a new feature release is made available, it supersedes any previous one.
 There is no formal list of feature requirements required for development, and as such, it's possible that some minor release doesn't contain any significant features, and the most common scenario will be that they only contain bug fixes.
 
 If the PgJDBC team determines that a critical bug or security fix is too important to wait until the regularly scheduled minor release, it may make a release available outside of the minor release roadmap with a patch release.
-
-### Next major release
-
-The next major release is planned to be the 43.0.0, the tentative schedule will be on May 13th, 2021, meaning that the date for the minor release will be used for the major release instead.
-
-Major releases don't have a fixed schedule, they might make it every year, or every two or three years, this will depend on the breaking changes that are being targeted, a major release could normally happen every three years to try to not disrupt existing applications so often, anyway since we aim to be fully JDBC compliance, this means that applications using only the JDBC API should not be generally affected.
